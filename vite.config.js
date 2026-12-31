@@ -10,7 +10,8 @@ export default defineConfig({
       input: {
         htmlAssets: 'src/client/assets.html',
         application: 'src/client/javascripts/application.js',
-        applicationCss: 'src/client/stylesheets/application.scss'
+        applicationCss: 'src/client/stylesheets/application.scss',
+        defraLogo: 'src/client/images/defra-logo.svg'
       }
     },
     sourcemap: true
@@ -22,10 +23,7 @@ export default defineConfig({
         importers: [new NodePackageImporter()],
         loadPaths: [
           'node_modules',
-          'src/client/stylesheets',
-          'src/server',
-          'src/server/common/components',
-          'src/server/common/templates/partials'
+          'src/client/stylesheets'
         ],
         quietDeps: true,
         sourceMapIncludeSources: true,
@@ -33,7 +31,5 @@ export default defineConfig({
       }
     },
     lightningcss: { errorRecovery: true }
-  },
-  // Dev server
-  server: {}
+  }
 })

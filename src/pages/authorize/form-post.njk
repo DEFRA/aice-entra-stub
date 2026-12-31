@@ -1,0 +1,20 @@
+{% extends 'common/layout.njk' %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      <h1 class="govuk-heading-l">Signing you in as {{ user.name }}</h1>
+
+      {# Entra's form_post response: the code goes back to the client in the
+         body of a POST, never in a URL. application.js submits it at once;
+         without JavaScript, or for a test client such as k6 that reads the
+         page, the button does. #}
+      <form method="post" action="{{ action }}" data-auto-submit>
+        {% for name, value in fields %}
+          <input type="hidden" name="{{ name }}" value="{{ value }}">
+        {% endfor %}
+        <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,2 +1,16 @@
-// Example custom CSS variables
+// 4.8:1 with white, as text on white or as a background to white text.
+$defra-green: #008531;
+// Text on the light grey panels: $defra-green alone only reaches ~4.3:1 there.
+$defra-green-hover: #006a27;
+
+$defra-brand-colour: $defra-green;
+
+$govuk-white: #ffffff;
+$govuk-black: #0b0c0c;
+$govuk-blue: #1d70b8;
+$govuk-light-grey: #f3f2f1;
+$govuk-mid-grey: #b1b4b6;
+$govuk-red: #d4351c;
+$govuk-yellow: #ffdd00;
+
 $app-light-grey: #f8f8f8;

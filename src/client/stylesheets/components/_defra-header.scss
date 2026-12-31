@@ -1,0 +1,39 @@
+@use '../variables/colours' as *;
+
+// The UI's header, with its logo and service name, so the stub looks like
+// part of the same service.
+.defra-header {
+  background-color: $govuk-white;
+}
+
+.defra-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 15px;
+}
+
+.defra-header__logo {
+  height: 60px;
+  width: auto;
+}
+
+.defra-header__service-name {
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: $defra-green;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .defra-header__logo {
+    height: 45px;
+  }
+
+  .defra-header__service-name {
+    font-size: 18px;
+  }
+}

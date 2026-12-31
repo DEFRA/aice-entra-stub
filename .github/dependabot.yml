@@ -1,0 +1,81 @@
+# Dependabot configuration for automated dependency updates
+#
+# Groups updates by ecosystem, so each run opens one pull request for each.
+# Every ecosystem waits 7 days after a release before raising an update.
+
+version: 2
+
+updates:
+  # Update npm packages
+  - package-ecosystem: npm
+    directory: /
+    open-pull-requests-limit: 10
+
+    cooldown:
+      default-days: 7
+
+    # Group all npm package updates into one PR per run
+    groups:
+      npm:
+        patterns:
+          - '*'
+
+    ignore:
+      - dependency-name: 'eslint-*'
+      - dependency-name: 'eslint'
+
+      # stylelint-config-gds@3.0.0 is pinned to the stylelint 17.x range.
+      # Remove once stylelint-config-gds supports stylelint 18.
+      - dependency-name: stylelint
+        versions:
+          - '>= 18.0.0'
+
+    # Schedule run every Monday, local time
+    schedule:
+      interval: weekly
+      time: '10:00'
+      timezone: 'Europe/London'
+
+    versioning-strategy: increase
+
+    allow:
+      # Include direct package.json updates
+      - dependency-type: direct
+
+  # Update GitHub Actions
+  - package-ecosystem: github-actions
+    directory: /
+
+    cooldown:
+      default-days: 7
+
+    # Group all GitHub Actions updates into one PR per run
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+    # Schedule run every Monday, local time
+    schedule:
+      interval: weekly
+      time: '10:00'
+      timezone: 'Europe/London'
+
+  # Update Dockerfile base images
+  - package-ecosystem: docker
+    directory: /
+
+    cooldown:
+      default-days: 7
+
+    # Group all base image updates into one PR per run
+    groups:
+      docker:
+        patterns:
+          - '*'
+
+    # Schedule run every Monday, local time
+    schedule:
+      interval: weekly
+      time: '10:30'
+      timezone: 'Europe/London'

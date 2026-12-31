@@ -1,0 +1,56 @@
+# Runs the stub on its own, on http://localhost:3010, with floci in place of
+# S3 for its clients file. To run it with the UI, use rpa-ai-guidance-hub-dev
+# (see docs/integration.md).
+services:
+  floci:
+    image: floci/floci:2.7.0-compat@sha256:37d3f5ecd1b47105303d609a7aa51a41a0514e0805fc5ff384733a8c2cf9e70a
+    ports:
+      # For the stub on the host. FLOCI_HOST_PORT moves it when the dev
+      # orchestrator's floci already has 4566.
+      - '127.0.0.1:${FLOCI_HOST_PORT:-4566}:4566'
+    environment:
+      FLOCI_DEFAULT_REGION: eu-west-2
+      # The start.d scripts shell out to `aws`, which needs a region and
+      # credentials even against floci.
+      AWS_REGION: eu-west-2
+      AWS_DEFAULT_REGION: eu-west-2
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    volumes:
+      - ./compose/floci/start.d:/etc/floci/init/start.d:ro
+      - ./compose/floci/seed:/etc/floci/seed:ro
+    healthcheck:
+      # 99-ready.sh writes /tmp/READY once every start.d script has run, so
+      # the stub waits for its clients file, not just for the port to open.
+      test:
+        - CMD
+        - bash
+        - -c
+        - "curl -s localhost:4566 && cat /tmp/READY"
+      interval: 5s
+      start_period: 30s
+      retries: 15
+
+  aice-entra-stub:
+    build:
+      target: development
+    ports:
+      - '127.0.0.1:3010:3010'
+    depends_on:
+      floci:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: 3010
+      NODE_ENV: development
+      CDP_ENVIRONMENT: local
+      # Not ${FLOCI_ENDPOINT_URL:-...}: compose interpolates that from ./.env,
+      # which holds the host-side value and would win over the default.
+      FLOCI_ENDPOINT_URL: http://floci:4566
+      AWS_REGION: eu-west-2
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    volumes:
+      - ./src:/home/node/src
